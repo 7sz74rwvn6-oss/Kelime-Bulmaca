@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Kelime Bulmaca</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin:0;
+  padding:0;
+  font-family: Arial, sans-serif;
+  background:#2c3e50;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:100vh;
+  text-align:center;
+}
+h1 {
+  font-size:64px;
+  margin:20px 0;
+}
+#score {
+  font-size:36px;
+  margin:10px 0 30px 0;
+}
+#letters {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin:0 auto 30px auto;
+  max-width:90vw;
+}
+.letter {
+  width:80px;
+  height:80px;
+  background:#3498db;
+  margin:8px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:48px;
+  border-radius:10px;
+  user-select:none;
+  touch-action: manipulation;
+  cursor:pointer;
+}
+.letter.used {
+  background:#95a5a6;
+  cursor:not-allowed;
+}
+#selected {
+  margin:20px 0;
+  font-size:56px;
+  min-height:70px;
+}
+#checkBtn {
+  font-size:32px;
+  padding:15px 30px;
+  margin:20px;
+  border-radius:12px;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>Kelime Bulmaca</h1>
+<div id="score">Skor: 0</div>
+<div id="letters"></div>
+<div id="selected"></div>
+<button id="checkBtn">Kontrol Et</button>
+
+<script>
+const words = ["ELMA","ARABA","KEDI","BILGISAYAR","FUTBOL"];
+let score = 0;
+let selectedWord = "";
+let selectedLetters = [];
+let correctWord = words[Math.floor(Math.random()*words.length)];
+
+const lettersDiv = document.getElementById("letters");
+const selectedDiv = document.getElementById("selected");
+const scoreDiv = document.getElementById("score");
+const checkBtn = document.getElementById("checkBtn");
+
+// Harfleri oluştur
+function createLetters() {
+  lettersDiv.innerHTML="";
+  selectedLetters=[];
+  const shuffled = correctWord.split("").sort(()=>Math.random()-0.5);
+  shuffled.forEach((letter, index)=>{
+    const div = document.createElement("div");
+    div.className="letter";
+    div.innerText=letter;
+    div.dataset.index=index;
+    div.addEventListener("click", ()=>{
+      if(div.classList.contains("used")) return;
+      selectedWord += letter;
+      selectedLetters.push(div.dataset.index);
+      div.classList.add("used");
+      selectedDiv.innerText = selectedWord;
+    });
+    lettersDiv.appendChild(div);
+  });
+}
+
+// Kontrol
+checkBtn.addEventListener("click", ()=>{
+  if(selectedWord === correctWord){
+    score++;
+    scoreDiv.innerText = "Skor: "+score;
+    alert("Doğru!");
+  } else {
+    alert("Yanlış! Doğru kelime: "+correctWord);
+  }
+  // Yeni kelime
+  selectedWord="";
+  selectedDiv.innerText="";
+  correctWord = words[Math.floor(Math.random()*words.length)];
+  createLetters();
+});
+
+// Başlangıç
+createLetters();
+</script>
+
+</body>
+</html>
